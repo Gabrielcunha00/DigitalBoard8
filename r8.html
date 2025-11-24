@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGITALBOARD - Resposta</title>
+    <style>
+        /* Estilos básicos (os mesmos do site anterior) */
+        body {
+            background-color: #000000;
+            background-image: url('imgprojeto.jpeg');
+            background-repeat: no-repeat;     /* Não repetir a imagem (evita espelhamento) */
+            background-size: cover;           /* Faz a imagem preencher a tela sem distorcer */
+            color: #FF8C00;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            background-color: rgba(25, 25, 25, 0.9);
+            border: 3px solid #8A2BE2;
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #FFFFFF;
+            font-family: 'Creepster', cursive;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        /* Estilos para as Opções de Resposta */
+        .opcao-btn {
+            display: block; /* Garante que o botão ocupe toda a largura */
+            width: 100%;
+            background-color: #4B0082; /* Roxo Escuro */
+            color: #E0FFFF;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #8A2BE2;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        .opcao-btn:hover {
+            background-color: #6A5ACD;
+            transform: scale(1.02); /* Leve efeito ao passar o mouse */
+        }
+
+        /* Estilos para o Feedback (Visível após a resposta) */
+        .feedback {
+            display: none; /* Escondido inicialmente */
+            text-align: left;
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .acerto {
+            background-color: rgba(34, 139, 34, 0.9); /* Verde Esmeralda para acerto */
+            color: white;
+            border: 2px solid #00FF00;
+        }
+        .erro {
+            background-color: rgba(139, 0, 0, 0.9); /* Vermelho Sangue para erro */
+            color: white;
+            border: 2px solid #FF0000;
+        }
+        .feedback h3 {
+            margin-top: 0;
+            border-bottom: 1px solid white;
+            padding-bottom: 5px;
+        }
+
+        /* Estilo para a Pergunta Original */
+        .pergunta-original {
+            color: #C0C0C0;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔮 A Prova da Sabedoria 📜</h1>
+        
+        <p class="pergunta-original">
+            Lembrando a Pergunta: 'Qual a diferença entre campo e cidade?'
+        </p>
+
+        <button class="opcao-btn" onclick="darFeedback('errado', 'Alternativa A')">A) O campo tem mais prédios que a cidade</button>
+        <button class="opcao-btn" onclick="darFeedback('errado', 'Alternativa B')">B) A cidade tem menos pessoas que o campo</button>
+        <button class="opcao-btn" onclick="darFeedback('errado', 'Alternativa C')">C) O campo não tem natureza</button>
+        <button class="opcao-btn" onclick="darFeedback('certo', 'Alternativa D')">D) O campo é mais rural e a cidade mais urbana</button>
+
+        <div id="feedback-message" class="feedback">
+            </div>
+
+        </a>
+    </div>
+
+    <script>
+        function darFeedback(tipo, alternativa) {
+            const feedbackDiv = document.getElementById('feedback-message');
+            const proximoBotao = document.getElementById('botao-proximo');
+            
+            // Define a classe de estilo e o título do feedback
+            feedbackDiv.classList.remove('acerto', 'erro');
+            let titulo = '';
+            let explicacao = '';
+
+            if (tipo === 'certo') {
+                feedbackDiv.classList.add('acerto');
+                titulo = '✅ Resposta Correta! (A Abóbora Aprovou!)';
+                // Explicação Pedagógica (IMPORTANTE!)
+                explicacao = 'Muito Bem! <br><br> Avance 1 casa no tabuleiro';
+            } else {
+                feedbackDiv.classList.add('erro');
+                titulo = '❌ Resposta Incorreta! (A Abóbora Zombou!)';
+                explicacao = `A alternativa correta era a letra 'D'. O campo é rural, com áreas verdes e agricultura; a cidade é urbana, com prédios e infraestrutura. <br><br> Volte 1 casa no tabuleiro e boa sorte na próxima vez!`;
+            }
+
+            // Insere o conteúdo no div de feedback
+            feedbackDiv.innerHTML = `
+                <h3>${titulo}</h3>
+                <p>${explicacao}</p>
+            `;
+
+            // Mostra o feedback e o botão de prosseguir
+            feedbackDiv.style.display = 'block';
+            proximoBotao.style.display = 'block';
+
+            // Desabilita as opções após a resposta
+            const opcoes = document.querySelectorAll('.opcao-btn');
+            opcoes.forEach(btn => btn.disabled = true);
+        }
+    </script>
+</body>
+</html>
